@@ -1,0 +1,119 @@
+.chart {
+  position: relative;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.chart .reference {
+  stroke: var(--muted);
+  stroke-dasharray: 6 4;
+  stroke-width: 1.5;
+}
+
+.chart .strong {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.chart .hit {
+  fill: transparent;
+}
+
+.chart .hit:hover {
+  fill: var(--ink);
+  fill-opacity: 0.05;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-block: 1rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  max-width: 16rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--page);
+  background: var(--ink);
+  border-radius: var(--radius-small);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  pointer-events: none;
+  white-space: pre-line;
+}
+
+.heatmap th,
+.heatmap td {
+  padding: 0.45rem;
+  border: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.heatmap tbody th {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.heatmap thead th {
+  width: 12%;
+  white-space: normal;
+}
+
+.heatmap table {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.heatmap td {
+  min-width: 3.25rem;
+  background: rgb(var(--heat) / var(--share));
+  border-radius: 0.35rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.heatmap td.dark {
+  color: #ffffff;
+}
+
+.numbers {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+.numbers summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.numbers .table {
+  max-height: 18rem;
+  margin-top: 0.75rem;
+  overflow-y: auto;
+}

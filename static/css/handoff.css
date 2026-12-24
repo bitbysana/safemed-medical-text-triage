@@ -1,0 +1,116 @@
+.handoff {
+  margin-top: 2.75rem;
+}
+
+.handoff-sides {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.handoff-side:last-child {
+  text-align: right;
+}
+
+.handoff-side h3 {
+  color: var(--accent);
+}
+
+.handoff-side:last-child h3 {
+  color: var(--person);
+}
+
+.handoff-side output {
+  display: block;
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.75rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.handoff-side p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.handoff-field {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.handoff-field canvas {
+  display: block;
+  width: 100%;
+}
+
+.handoff-field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.handoff-field input::-webkit-slider-thumb {
+  width: 2px;
+  height: 100%;
+  appearance: none;
+}
+
+.handoff-field input::-moz-range-thumb {
+  width: 2px;
+  height: 100%;
+  border: 0;
+}
+
+.handoff-line {
+  position: absolute;
+  inset-block: -0.6rem;
+  left: var(--position);
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ink);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.handoff-line::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--page);
+  background: var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  content: "‹ ›";
+  font-weight: 700;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  transition: transform 160ms var(--settle);
+}
+
+.handoff-field input:active ~ .handoff-line::after {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.handoff-field input:focus-visible ~ .handoff-line::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.handoff-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

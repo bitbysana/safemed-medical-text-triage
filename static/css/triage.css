@@ -1,0 +1,125 @@
+.verdict {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+
+.verdict.defer {
+  color: var(--person);
+  background: var(--person-soft);
+}
+
+.verdict.unknown {
+  color: var(--muted);
+  background: var(--well);
+}
+
+.verdict p {
+  color: var(--ink);
+}
+
+.verdict h2 {
+  margin-bottom: 0.4rem;
+}
+
+.arrive {
+  animation: arrive 380ms var(--settle);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.985);
+  }
+}
+
+.votes {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  list-style: none;
+}
+
+.vote {
+  display: grid;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.vote-track {
+  position: relative;
+  height: 1.25rem;
+  background: var(--well);
+  border-radius: 99rem;
+  grid-column: 1 / -1;
+}
+
+.vote-track i {
+  position: absolute;
+  top: 50%;
+  left: calc(0.625rem + (100% - 1.25rem) * var(--at));
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--muted);
+  border-radius: 50%;
+  opacity: 0.42;
+  transform: translate(-50%, -50%);
+}
+
+.vote:first-child i {
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.vote:first-child span {
+  font-weight: 600;
+}
+
+.vote b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.gauge {
+  position: relative;
+  height: 0.75rem;
+  margin-block: 2.1rem 0.6rem;
+  background: var(--well);
+  border-radius: 99rem;
+}
+
+.gauge i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  clip-path: inset(0 calc(100% - var(--level) * 100%) 0 0 round 99rem);
+  transition: clip-path 420ms var(--settle);
+}
+
+.gauge.over i {
+  background: var(--person);
+}
+
+.gauge span {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: calc(var(--limit) * 100%);
+  font-size: 0.8125rem;
+  transform: translateX(-85%);
+  white-space: nowrap;
+}
+
+.gauge span::after {
+  position: absolute;
+  top: 100%;
+  right: 15%;
+  width: 2px;
+  height: 1.55rem;
+  background: var(--ink);
+  content: "";
+}
