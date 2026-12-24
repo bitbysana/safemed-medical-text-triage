@@ -1,0 +1,62 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load static ui %}
+
+<!-- prettier-ignore -->
+{% block title %}Triage{% endblock %}
+
+<!-- prettier-ignore -->
+{% block styles %}<link rel="stylesheet" href="{% static 'css/triage.css' %}" />{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+<h1>Answer it, or hand it over</h1>
+<p class="lede">
+  Write a statement. SafeMed reads it {{ rule.mc_samples|default:"several" }} times and decides
+  whether a person should look.
+</p>
+
+{% if ready %}
+<div class="split" style="margin-top: 2.5rem; align-items: start">
+  <form id="triage-form" class="panel" action="{% url 'predict_statement' %}" novalidate>
+    <div class="field">
+      <label for="text">Statement</label>
+      <textarea
+        id="text"
+        name="text"
+        maxlength="5000"
+        placeholder="I haven't slept properly in weeks and I can't stop worrying."
+      ></textarea>
+    </div>
+
+    <div class="actions" style="margin-top: 1rem">
+      <button class="button" type="submit">Triage</button>
+      <span class="small muted">Nothing you write is stored.</span>
+    </div>
+
+    <h3 style="margin-block: 2rem 0.75rem">Or try one of these</h3>
+    <div class="chips">
+      <button class="chip" type="button" data-text="I feel calm today, went for a walk and cooked dinner with friends.">A calm day</button>
+      <button class="chip" type="button" data-text="My heart races before every meeting and I keep imagining everything that could go wrong.">Racing heart</button>
+      <button class="chip" type="button" data-text="Some weeks I barely sleep and start ten projects, then I crash and can't get out of bed.">Ups and downs</button>
+      <button class="chip" type="button" data-text="The quarterly earnings beat analyst expectations as shares rose four percent.">Business news</button>
+    </div>
+  </form>
+
+  <div class="stack" aria-live="polite">
+    <p id="crisis-note" class="notice" hidden>
+      <strong>If this is about you or someone near you,</strong> please don't wait for a model.
+      Call your local emergency number or a crisis line now.
+    </p>
+    <div id="result" class="stack">
+      <p class="muted">The decision and the reasons for it appear here.</p>
+    </div>
+  </div>
+</div>
+{% else %}
+{% include "dashboard/partials/empty.html" with title="The model is not trained yet" text="Fine-tune RoBERTa once and this page starts working." command="python -m pipeline.train" %}
+{% endif %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}<script type="module" src="{% static 'js/triage.js' %}"></script>{% endblock %}

@@ -1,0 +1,103 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load static ui %}
+
+<!-- prettier-ignore -->
+{% block title %}Overview{% endblock %}
+
+<!-- prettier-ignore -->
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/charts.css' %}" />
+<link rel="stylesheet" href="{% static 'css/handoff.css' %}" />
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+<h1>Some answers should come from a person</h1>
+<p class="lede">
+  SafeMed sorts mental-health statements into seven categories, measures its own doubt, and passes
+  the cases it is unsure about to a human reviewer.
+</p>
+
+{% if metrics %}
+<section id="handoff" class="panel handoff" aria-label="Choose who decides">
+  {% include "dashboard/partials/handoff.html" %}
+</section>
+<p class="small muted" style="margin-top: 1rem">
+  Drag the line. These are {{ metrics.sizes.test|thousands }} test statements the model never
+  trained on, sorted by how unsure it was.
+</p>
+{% include "dashboard/partials/run_note.html" %}
+{{ handoff|json_script:"handoff-data" }}
+
+<section class="section">
+  <dl class="facts">
+    <div>
+      <dt>Accuracy with no deferral</dt>
+      <dd>{{ raw.accuracy|percent }}<small>Macro-F1 {{ raw.macro_f1|percent }}</small></dd>
+    </div>
+    <div>
+      <dt>Calibration error</dt>
+      <dd>
+        {{ scaled.ece|percent }}
+        <small>{{ raw.ece|percent }} before temperature scaling</small>
+      </dd>
+    </div>
+    <div>
+      <dt>News articles passed on</dt>
+      <dd>
+        {{ metrics.ood.deferred_share|percent }}
+        <small>Text the model should not try to answer</small>
+      </dd>
+    </div>
+  </dl>
+</section>
+{% endif %}
+
+<div class="actions">
+  <a class="button" href="{% url 'triage' %}">Triage a statement</a>
+  <a class="button quiet" href="{% url 'results' %}">See all results</a>
+</div>
+
+<section class="section">
+  <h2>How a case is decided</h2>
+  <div class="split three">
+    <div class="stack">
+      <h3>Ask more than once</h3>
+      <p class="muted">
+        RoBERTa reads the statement several times with random parts of the network switched off.
+        A sure model gives nearly the same answer each time.
+      </p>
+    </div>
+    <div class="stack">
+      <h3>Measure the disagreement</h3>
+      <p class="muted">
+        The spread of those answers becomes one number: predictive entropy. Zero means certain.
+      </p>
+    </div>
+    <div class="stack">
+      <h3>Hand over above the limit</h3>
+      <p class="muted">
+        The limit is chosen on validation data, so that about 15% of cases go to a person, and is
+        then applied to the test set unchanged.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Reproduce it</h2>
+  <p>Run these from the project folder, in order. Click a command to copy it.</p>
+  <ol class="steps panel">
+    {% for step in steps %}
+    <li class="{% if step.done %}done{% endif %}">
+      <span>{{ step.title }}</span>
+      <button class="command" type="button">{{ step.command }}</button>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}<script type="module" src="{% static 'js/handoff.js' %}"></script>{% endblock %}

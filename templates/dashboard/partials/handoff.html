@@ -1,0 +1,28 @@
+<div class="handoff-sides">
+  <div class="handoff-side">
+    <h3>SafeMed answers</h3>
+    <output data-output="answered"></output>
+    <p data-output="answered-count"></p>
+  </div>
+  <div class="handoff-side">
+    <h3>A person decides</h3>
+    <output data-output="deferred"></output>
+    <p data-output="deferred-count"></p>
+  </div>
+</div>
+
+<div class="handoff-field">
+  <canvas aria-hidden="true"></canvas>
+  <input type="range" min="0" max="100" step="0.5" aria-label="Share of cases SafeMed answers" />
+  <div class="handoff-line"></div>
+</div>
+
+<div class="handoff-axis">
+  <span>Most certain</span>
+  <span>Least certain</span>
+</div>
+
+<ul class="legend">
+  <li><i class="key" style="--key: var(--right)"></i>Right</li>
+  <li><i class="key" style="--key: var(--wrong)"></i>Wrong</li>
+</ul>

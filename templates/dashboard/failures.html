@@ -1,0 +1,111 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load ui %}
+
+<!-- prettier-ignore -->
+{% block title %}Failures{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+<h1>Wrong, and sure of it</h1>
+<p class="lede">
+  Deferral only helps when the model knows what it doesn't know. These are the mistakes it kept for
+  itself.
+</p>
+
+{% if summary %}
+<dl class="facts section">
+  <div>
+    <dt>Mistakes not passed on</dt>
+    <dd>{{ summary.silent|thousands }}<small>of {{ summary.wrong|thousands }} mistakes in {{ summary.test|thousands }} cases</small></dd>
+  </div>
+  <div>
+    <dt>Right answers passed on anyway</dt>
+    <dd>{{ summary.wasted|thousands }}<small>Extra work for the reviewer</small></dd>
+  </div>
+  <div>
+    <dt>News articles answered</dt>
+    <dd>{{ summary.ood_answered|thousands }}<small>of {{ summary.ood|thousands }} it should have refused</small></dd>
+  </div>
+</dl>
+
+<section class="section">
+  <h2>By category</h2>
+  <p>
+    A high deferral rate means the model knows a category is hard. Low accuracy after deferral means
+    it doesn't.
+  </p>
+  <div class="panel table">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th class="number">Cases</th>
+          <th class="number">Accuracy</th>
+          <th class="number">Passed on</th>
+          <th class="number">Accuracy, kept</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in summary.per_class %}
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          <td class="number">{{ row.count|thousands }}</td>
+          <td class="number">{{ row.accuracy|percent }}</td>
+          <td class="number">{{ row.defer_rate|percent }}</td>
+          <td class="number">{{ row.accuracy_kept|percent }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Mix-ups that got through</h2>
+  <p>The true category, then what the model said instead.</p>
+  <ul class="chips" style="margin-top: 1.5rem">
+    {% for pair in summary.confusion_pairs %}
+    <li class="chip">{{ pair.label }} read as {{ pair.pred }}, <strong>{{ pair.count }}</strong></li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% if examples %}
+<section class="section">
+  <h2>The most confident mistakes</h2>
+  <p>
+    Real public posts, some of them distressing. They stay on this computer and are not part of the
+    repository.
+  </p>
+  <details class="panel" style="margin-top: 1.75rem">
+    <summary>Show {{ examples|length }} posts</summary>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th>True</th>
+            <th>Model said</th>
+            <th class="number">Confidence</th>
+            <th>Post</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for case in examples %}
+          <tr>
+            <td>{{ case.label }}</td>
+            <td>{{ case.pred }}</td>
+            <td class="number">{{ case.confidence|percent }}</td>
+            <td class="muted small">{{ case.text }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+{% endif %}
+{% else %}
+{% include "dashboard/partials/empty.html" with title="No failure analysis yet" text="Run this after the evaluation to collect the mistakes the rule missed." command="python -m pipeline.analyze_failures" %}
+{% endif %}
+{% endblock %}

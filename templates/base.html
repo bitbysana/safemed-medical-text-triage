@@ -1,0 +1,58 @@
+<!-- prettier-ignore -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="csrf-token" content="{{ csrf_token }}" />
+    <meta name="description" content="A text triage model that passes uncertain cases to a person." />
+
+    <!-- prettier-ignore -->
+    <title>{% block title %}{% endblock %} · SafeMed</title>
+
+    <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml" />
+    <link rel="stylesheet" href="{% static 'css/tokens.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/components.css' %}" />
+
+    <!-- prettier-ignore -->
+    {% block styles %}{% endblock %}
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="brand" href="{% url 'overview' %}">
+          <img src="{% static 'img/logo.svg' %}" alt="" />
+          SafeMed
+        </a>
+
+        <ul class="navigation">
+          <!-- prettier-ignore -->
+          {% for page in navigation %}
+          <li><a href="{% url page.name %}" {% if page.name == active_page %}aria-current="page"{% endif %}>{{ page.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </header>
+
+    <main id="content" class="page">
+      <!-- prettier-ignore -->
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      SafeMed is a research prototype, not a medical device. If you or someone you know is in
+      crisis, contact your local emergency services or a crisis line.
+    </footer>
+
+    <script type="module" src="{% static 'js/app.js' %}"></script>
+
+    <!-- prettier-ignore -->
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

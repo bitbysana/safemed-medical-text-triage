@@ -1,0 +1,12 @@
+<!-- prettier-ignore -->
+{% load ui %}
+{% if metrics.profile == "cpu" %}
+<p class="small muted" style="margin-top: 1rem">
+  Reduced run: trained on {{ training.train_size|thousands }} statements on a laptop CPU, with the
+  lower {{ training.frozen_layers }} of 12 RoBERTa layers frozen. A full run uses all 35,203.
+</p>
+{% elif metrics.profile == "quick" %}
+<p class="notice" style="margin-top: 1.5rem">
+  <strong>Quick check.</strong> This run only proves that the code works. Its numbers mean nothing.
+</p>
+{% endif %}

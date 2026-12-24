@@ -1,0 +1,154 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load static ui %}
+
+<!-- prettier-ignore -->
+{% block title %}Results{% endblock %}
+
+<!-- prettier-ignore -->
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/charts.css' %}" />
+<link rel="stylesheet" href="{% static 'css/handoff.css' %}" />
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+<h1>Three ways to measure doubt</h1>
+<p class="lede">
+  Softmax, temperature scaling and MC Dropout, compared on the same test statements. Every limit was
+  chosen on validation data.
+</p>
+
+{% if metrics %}
+{% include "dashboard/partials/run_note.html" %}
+
+<section class="section">
+  <h2>Scores</h2>
+  <p>
+    ECE, NLL and AURC are better when lower. AUROC measures how well doubt separates news articles
+    from statements, and 0.5 is chance. Bold marks the best value.
+  </p>
+  <div class="panel table">
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th class="number">Accuracy</th>
+          <th class="number">Macro-F1</th>
+          <th class="number">ECE</th>
+          <th class="number">NLL</th>
+          <th class="number">AURC</th>
+          <th class="number">News AUROC</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in methods %}
+        <tr>
+          <th scope="row"><i class="key {{ row.key }}"></i>{{ row.title }}</th>
+          <td class="number">{{ row.accuracy|percent:2 }}</td>
+          <td class="number">{{ row.macro_f1|percent:2 }}</td>
+          <td class="number {% if 'ece' in row.best %}best{% endif %}">{{ row.ece|percent:2 }}</td>
+          <td class="number {% if 'nll' in row.best %}best{% endif %}">{{ row.nll|decimal:3 }}</td>
+          <td class="number {% if 'aurc' in row.best %}best{% endif %}">{{ row.aurc|percent:2 }}</td>
+          <td class="number {% if 'auroc' in row.best %}best{% endif %}">{{ row.ood.auroc|decimal:3 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Who decides, and how sure is sure</h2>
+  <p>Pick a method. The line and the reliability chart below both follow it.</p>
+  <form id="method-form" style="margin-top: 1.5rem">
+    <fieldset class="segments">
+      <legend hidden>Method</legend>
+      {% for row in methods %}
+      <label><input type="radio" name="method" value="{{ row.key }}" {% if row.key == "mc_dropout" %}checked{% endif %} />{{ row.title }}</label>
+      {% endfor %}
+    </fieldset>
+  </form>
+
+  <div id="explorer" class="panel" data-rate="{{ metrics.rule.target_defer_rate }}">
+    {% include "dashboard/partials/handoff.html" %}
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <div id="reliability" class="chart"></div>
+    </div>
+    <div class="stack" style="align-self: center">
+      <h3>Reading the reliability chart</h3>
+      <p class="muted">
+        A calibrated model is right 80% of the time when it says 80%, so its bars reach the dashed
+        line. Bars that stop short mean it is too sure of itself. Bars that pass the line mean it is
+        too modest.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>The deferral rule on unseen cases</h2>
+  <p>Limits come from validation data, so the share deferred on the test set lands near the target, not on it.</p>
+  <div class="panel table">
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th class="number">Target</th>
+          <th class="number">Deferred</th>
+          <th class="number">Accuracy, all</th>
+          <th class="number">Accuracy, kept</th>
+          <th class="number">Change</th>
+          <th class="number">Mistakes caught</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in deferral %}
+        <tr>
+          <th scope="row"><i class="key {{ row.method }}"></i>{{ row.title }}</th>
+          <td class="number">{{ row.target_rate|percent:0 }}</td>
+          <td class="number">{{ row.defer_rate|percent }}</td>
+          <td class="number">{{ row.accuracy_all|percent }}</td>
+          <td class="number">{{ row.accuracy_kept|percent }}</td>
+          <td class="number">{{ row.gain|points }}</td>
+          <td class="number">{{ row.errors_caught|percent }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Text it should not answer</h2>
+  <p>
+    {{ metrics.sizes.ood|thousands }} news articles have nothing to do with mental health. A
+    trustworthy model doubts itself on them. This one passed on
+    {{ metrics.ood.deferred_share|percent }}.
+  </p>
+  <div class="panel">
+    <div id="news-doubt" class="chart"></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Where the categories overlap</h2>
+  <p>
+    Depression and Suicidal often describe the same experience, and the model mixes them up more
+    than any other pair.
+  </p>
+  <div class="panel">
+    <div id="confusion" class="heatmap table"></div>
+  </div>
+</section>
+{{ charts|json_script:"chart-data" }}
+{% else %}
+{% include "dashboard/partials/empty.html" with title="No results yet" text="Train the model, then measure it. Every number on this page comes from that script." command="python -m pipeline.evaluate" %}
+{% endif %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block scripts %}{% if metrics %}<script type="module" src="{% static 'js/results.js' %}"></script>{% endif %}{% endblock %}

@@ -1,0 +1,81 @@
+<!-- prettier-ignore -->
+{% extends "base.html" %}
+{% load ui %}
+
+<!-- prettier-ignore -->
+{% block title %}Data and limits{% endblock %}
+
+<!-- prettier-ignore -->
+{% block content %}
+<h1>What this can and can't tell you</h1>
+
+<div class="prose" style="margin-top: 2rem">
+  <p class="notice">
+    <strong>Not a medical device.</strong> SafeMed studies when a text classifier should hand a case
+    to a person. Never use it to screen, diagnose or triage real people.
+  </p>
+
+  <h2>Data</h2>
+  <ul>
+    <li>
+      <strong>Statements:</strong>
+      <a href="https://www.kaggle.com/datasets/suchintikasarkar/sentiment-analysis-for-mental-health">Sentiment Analysis for Mental Health</a>
+      on Kaggle, collected from Reddit, Twitter and other public sources. Open Database License.
+    </li>
+    <li>
+      <strong>Unrelated text:</strong>
+      <a href="https://huggingface.co/datasets/fancyzhx/ag_news">AG News</a>, a random sample of its
+      test articles.
+    </li>
+  </ul>
+</div>
+
+{% if summary %}
+<div class="panel table" style="max-width: 44rem; margin-top: 1.75rem">
+  <table>
+    <tbody>
+      <tr><td>Rows in the source file</td><td class="number">{{ summary.raw_rows|thousands }}</td></tr>
+      <tr><td>After removing empty statements</td><td class="number">{{ summary.after_dropna|thousands }}</td></tr>
+      <tr><td>After removing statements under 3 words</td><td class="number">{{ summary.after_min_words|thousands }}</td></tr>
+      <tr><td>Texts dropped for carrying two labels</td><td class="number">{{ summary.conflicting_duplicate_texts|thousands }}</td></tr>
+      <tr><td>Kept after removing duplicates</td><td class="number best">{{ summary.final_rows|thousands }}</td></tr>
+      <tr><td>Training statements</td><td class="number">{{ summary.split_sizes.train|thousands }}</td></tr>
+      <tr><td>Validation statements</td><td class="number">{{ summary.split_sizes.val|thousands }}</td></tr>
+      <tr><td>Test statements</td><td class="number">{{ summary.split_sizes.test|thousands }}</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<div class="prose">
+  {% if training %}
+  <h2>Training, as run</h2>
+  <p>
+    {{ training.model }} on {{ training.device }}: {{ training.train_size|thousands }} statements,
+    {{ training.epochs }} epoch{{ training.epochs|pluralize }}, batches of {{ training.batch_size }},
+    up to {{ training.max_length }} tokens, {{ training.minutes }} minutes.
+    {% if training.frozen_layers %}The lower {{ training.frozen_layers }} layers were frozen.{% endif %}
+  </p>
+  {% endif %}
+
+  <h2>Limits</h2>
+  <ul>
+    <li><strong>Labels are not diagnoses.</strong> They come from where a post was found, not from clinicians.</li>
+    <li><strong>The categories overlap,</strong> so some mistakes are label noise.</li>
+    <li><strong>Sources differ in style.</strong> The model can learn where a post came from instead of what it says.</li>
+    <li><strong>English social media only.</strong> Nothing here applies to clinical notes or other languages.</li>
+    <li><strong>Long posts are cut</strong> at 128 tokens, which can remove the key sentence.</li>
+    <li><strong>News is an easy test</strong> of unfamiliar text. Real deployments drift in subtler ways.</li>
+    <li><strong>Low doubt is not proof.</strong> MC Dropout ranks uncertainty. It doesn't guarantee an answer.</li>
+  </ul>
+
+  <h2>References</h2>
+  <ul>
+    <li>Guo et al. (2017). <em>On Calibration of Modern Neural Networks.</em> ICML.</li>
+    <li>Gal and Ghahramani (2016). <em>Dropout as a Bayesian Approximation.</em> ICML.</li>
+    <li>Geifman and El-Yaniv (2017). <em>Selective Classification for Deep Neural Networks.</em> NeurIPS.</li>
+    <li>Hendrycks and Gimpel (2017). <em>A Baseline for Detecting Misclassified and Out-of-Distribution Examples.</em> ICLR.</li>
+    <li>Liu et al. (2019). <em>RoBERTa: A Robustly Optimized BERT Pretraining Approach.</em></li>
+  </ul>
+</div>
+{% endblock %}
