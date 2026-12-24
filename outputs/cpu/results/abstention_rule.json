@@ -1,0 +1,8 @@
+{
+  "temperature": 1.0954059123606779,
+  "max_entropy": 1.9459101490553132,
+  "entropy_threshold": 1.0388398170471191,
+  "max_length": 128,
+  "mc_samples": 10,
+  "target_defer_rate": 0.15
+}

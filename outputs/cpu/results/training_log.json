@@ -1,0 +1,27 @@
+{
+  "model": "FacebookAI/roberta-base",
+  "device": "cpu",
+  "profile": "cpu",
+  "epochs": 2,
+  "val_size": 1000,
+  "train_size": 4000,
+  "batch_size": 16,
+  "max_length": 128,
+  "frozen_layers": 6,
+  "learning_rate": 5e-05,
+  "minutes": 45.6,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9855939234495164,
+      "val_accuracy": 0.747,
+      "val_macro_f1": 0.5971532969088366
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.541421731710434,
+      "val_accuracy": 0.762,
+      "val_macro_f1": 0.6761033595688739
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "raw_rows": 53043,
+  "after_dropna": 52681,
+  "after_min_words": 51798,
+  "conflicting_duplicate_texts": 19,
+  "final_rows": 50290,
+  "labels": [
+    "Anxiety",
+    "Bipolar",
+    "Depression",
+    "Normal",
+    "Personality disorder",
+    "Stress",
+    "Suicidal"
+  ],
+  "split_sizes": {
+    "train": 35203,
+    "val": 7543,
+    "test": 7544,
+    "ood_news": 2000
+  },
+  "class_counts": {
+    "train": {
+      "Normal": 10727,
+      "Depression": 10538,
+      "Suicidal": 7437,
+      "Anxiety": 2522,
+      "Bipolar": 1751,
+      "Stress": 1602,
+      "Personality disorder": 626
+    },
+    "val": {
+      "Normal": 2299,
+      "Depression": 2258,
+      "Suicidal": 1593,
+      "Anxiety": 540,
+      "Bipolar": 375,
+      "Stress": 344,
+      "Personality disorder": 134
+    },
+    "test": {
+      "Normal": 2299,
+      "Depression": 2258,
+      "Suicidal": 1594,
+      "Anxiety": 541,
+      "Bipolar": 375,
+      "Stress": 343,
+      "Personality disorder": 134
+    }
+  }
+}

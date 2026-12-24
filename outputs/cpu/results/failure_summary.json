@@ -1,0 +1,120 @@
+{
+  "test": 1000,
+  "ood": 400,
+  "silent": 147,
+  "wrong": 234,
+  "ood_answered": 309,
+  "wasted": 69,
+  "long_share_all": 0.366,
+  "long_share_silent": 0.48299319727891155,
+  "per_class": [
+    {
+      "label": "Personality disorder",
+      "count": 20,
+      "accuracy": 0.1,
+      "defer_rate": 0.85,
+      "mean_entropy": 1.3392950000000001,
+      "accuracy_kept": 0.0
+    },
+    {
+      "label": "Stress",
+      "count": 43,
+      "accuracy": 0.6046511627906976,
+      "defer_rate": 0.813953488372093,
+      "mean_entropy": 1.2292767441860464,
+      "accuracy_kept": 0.25
+    },
+    {
+      "label": "Suicidal",
+      "count": 223,
+      "accuracy": 0.6636771300448431,
+      "defer_rate": 0.11210762331838565,
+      "mean_entropy": 0.7099304932735426,
+      "accuracy_kept": 0.7121212121212122
+    },
+    {
+      "label": "Bipolar",
+      "count": 50,
+      "accuracy": 0.7,
+      "defer_rate": 0.3,
+      "mean_entropy": 0.8790720000000001,
+      "accuracy_kept": 0.8
+    },
+    {
+      "label": "Depression",
+      "count": 290,
+      "accuracy": 0.7310344827586207,
+      "defer_rate": 0.10689655172413794,
+      "mean_entropy": 0.629225172413793,
+      "accuracy_kept": 0.7606177606177607
+    },
+    {
+      "label": "Anxiety",
+      "count": 85,
+      "accuracy": 0.8,
+      "defer_rate": 0.17647058823529413,
+      "mean_entropy": 0.6835647058823529,
+      "accuracy_kept": 0.9
+    },
+    {
+      "label": "Normal",
+      "count": 289,
+      "accuracy": 0.9515570934256056,
+      "defer_rate": 0.06228373702422145,
+      "mean_entropy": 0.2431356401384083,
+      "accuracy_kept": 0.981549815498155
+    }
+  ],
+  "confusion_pairs": [
+    {
+      "label": "Depression",
+      "pred": "Suicidal",
+      "count": 57
+    },
+    {
+      "label": "Suicidal",
+      "pred": "Depression",
+      "count": 46
+    },
+    {
+      "label": "Suicidal",
+      "pred": "Normal",
+      "count": 10
+    },
+    {
+      "label": "Bipolar",
+      "pred": "Depression",
+      "count": 4
+    },
+    {
+      "label": "Anxiety",
+      "pred": "Normal",
+      "count": 4
+    },
+    {
+      "label": "Depression",
+      "pred": "Normal",
+      "count": 3
+    },
+    {
+      "label": "Anxiety",
+      "pred": "Bipolar",
+      "count": 2
+    },
+    {
+      "label": "Stress",
+      "pred": "Normal",
+      "count": 2
+    },
+    {
+      "label": "Stress",
+      "pred": "Depression",
+      "count": 2
+    },
+    {
+      "label": "Normal",
+      "pred": "Depression",
+      "count": 2
+    }
+  ]
+}
